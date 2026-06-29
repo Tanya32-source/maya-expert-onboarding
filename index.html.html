@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maya for Experts — Join the Marketplace</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --bg-deep1: #14034D;
+    --bg-deep2: #00055D;
+    --bg-black: #0F0F1E;
+    --bg-panel: #181430;
+    --bg-card: #1D1948;
+    --card-line: rgba(255,255,255,0.09);
+
+    --violet: #8B5CF6;
+    --pink: #EC4899;
+    --peach: #FFA37B;
+    --hotpink: #FA6BBE;
+    --deeppurple: #732BF7;
+    --green: #4ADE80;
+
+    --text: #F5F3FF;
+    --text-soft: #C7C2E8;
+    --text-mute: #8783AC;
+
+    --grad-cta: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+    --grad-success: linear-gradient(88deg, #FFA37B -11%, #FA6BBE 47%, #732BF7 95%);
+    --grad-bg: linear-gradient(135deg, #14034D 0%, #00055D 100%);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-black);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { text-decoration: none; color: inherit; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+  :focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ───────── PROTO BAR ───────── */
+  .proto-bar {
+    background: var(--bg-black); padding: 9px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; border-bottom: 1px solid var(--card-line);
+    position: sticky; top: 0; z-index: 300;
+  }
+  .proto-bar strong { background: var(--grad-cta); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .proto-nav { display: flex; gap: 16px; flex-wrap: wrap; }
+  .proto-nav button { color: var(--text-mute); font-size: 12px; font-weight: 500; }
+  .proto-nav button:hover, .proto-nav button.active { color: var(--text); }
+
+  /* ═══════════════════ NAV ═══════════════════ */
+  .top-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px; max-width: 1280px; margin: 0 auto;
+  }
+  .logo-mark { display: flex; align-items: center; gap: 10px; }
+  .logo-glyph { width: 34px; height: 34px; border-radius: 9px; background: var(--grad-cta); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .logo-word { font-family: 'Sora', sans-serif; font-size: 19px; font-weight: 700; }
+  .logo-sub { font-size: 11px; color: var(--text-mute); font-weight: 600; border-left: 1px solid var(--card-line); padding-left: 10px; margin-left: 4px; }
+  .nav-links { display: flex; gap: 32px; font-size: 14px; font-weight: 500; color: var(--text-soft); }
+  .nav-links a:hover { color: var(--text); }
+  .nav-actions { display: flex; align-items: center; gap: 18px; }
+  .link-btn { font-size: 14px; font-weight: 600; }
+  .btn-cta { background: var(--grad-cta); color: white; padding: 11px 22px; border-radius: 99px; font-size: 13.5px; font-weight: 700; transition: transform 0.18s, box-shadow 0.18s; }
+  .btn-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(139,92,246,0.4); }
+
+  /* ═══════════════════ HERO ═══════════════════ */
+  .expert-hero { background: var(--grad-bg); position: relative; overflow: hidden; padding-bottom: 80px; }
+  .hero-glow { position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(139,92,246,0.2), transparent 65%); top: -300px; right: -120px; pointer-events: none; }
+  .hero-inner { max-width: 1180px; margin: 0 auto; padding: 60px 48px 0; position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; align-items: center; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--pink); text-transform: uppercase; letter-spacing: 0.1em; background: rgba(236,72,153,0.1); border: 1px solid rgba(236,72,153,0.25); padding: 6px 16px; border-radius: 99px; margin-bottom: 24px; }
+  .hero-h1 { font-family: 'Sora', sans-serif; font-weight: 800; font-size: clamp(34px, 4.6vw, 50px); line-height: 1.12; margin-bottom: 18px; }
+  .hero-h1 .accent { background: var(--grad-cta); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sub { font-size: 16.5px; color: var(--text-soft); line-height: 1.6; max-width: 460px; margin-bottom: 32px; }
+
+  .category-picker-card { background: var(--bg-card); border: 1px solid var(--card-line); border-radius: 18px; padding: 22px; }
+  .cpc-label { font-size: 13px; font-weight: 600; color: var(--text-soft); margin-bottom: 12px; }
+  .cpc-input-row { display: flex; gap: 10px; margin-bottom: 16px; }
+  .cpc-input { flex: 1; background: var(--bg-panel); border: 1.5px solid var(--card-line); border-radius: 12px; padding: 13px 16px; font-family: inherit; font-size: 14px; color: var(--text); outline: none; }
+  .cpc-input:focus { border-color: var(--violet); }
+  .cpc-btn { background: var(--grad-cta); color: white; padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+  .cpc-popular-label { font-size: 11.5px; color: var(--text-mute); margin-bottom: 10px; }
+  .cpc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cpc-chip { background: var(--bg-panel); border: 1px solid var(--card-line); color: var(--text-soft); padding: 8px 14px; border-radius: 99px; font-size: 12.5px; font-weight: 600; transition: all 0.15s; }
+  .cpc-chip:hover { border-color: var(--violet); color: var(--text); }
+
+  .stat-strip { display: flex; gap: 36px; margin-top: 36px; }
+  .stat-num { font-family: 'Space Mono', monospace; font-size: 24px; font-weight: 700; }
+  .stat-lbl { font-size: 12px; color: var(--text-mute); margin-top: 2px; }
+
+  /* ═══════════════════ WHY SECTION ═══════════════════ */
+  .why-section { background: var(--bg-black); padding: 90px 48px; }
+  .why-head { max-width: 600px; margin: 0 auto 56px; text-align: center; }
+  .why-eyebrow { font-size: 12.5px; font-weight: 700; color: var(--pink); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
+  .why-head h2 { font-family: 'Sora', sans-serif; font-size: 34px; font-weight: 700; margin-bottom: 14px; }
+  .why-head p { font-size: 15.5px; color: var(--text-soft); }
+
+  .why-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .why-card { background: var(--bg-card); border: 1px solid var(--card-line); border-radius: 20px; padding: 28px 24px; transition: transform 0.2s, border-color 0.2s; }
+  .why-card:hover { transform: translateY(-3px); border-color: rgba(139,92,246,0.35); }
+  .why-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(139,92,246,0.12); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 16px; }
+  .why-card h3 { font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .why-card p { font-size: 13.5px; color: var(--text-soft); line-height: 1.55; }
+
+  .why-cta-row { text-align: center; margin-top: 44px; }
+  .btn-cta-lg { display: inline-block; padding: 15px 30px; font-size: 15px; border-radius: 99px; background: var(--grad-cta); color: white; font-weight: 700; transition: all 0.18s; }
+  .btn-cta-lg:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(139,92,246,0.45); }
+  .why-cta-sub { font-size: 13px; color: var(--text-mute); margin-top: 12px; }
+
+  /* ═══════════════════ 4 STEPS SECTION ═══════════════════ */
+  .steps-section { background: var(--bg-panel); padding: 90px 48px; }
+  .steps-head { max-width: 600px; margin: 0 auto 64px; text-align: center; }
+  .steps-head h2 { font-family: 'Sora', sans-serif; font-size: 34px; font-weight: 700; margin-bottom: 14px; }
+  .steps-head p { font-size: 15.5px; color: var(--text-soft); }
+
+  .step-row { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 56px 0; }
+  .step-row:not(:last-child) { border-bottom: 1px solid var(--card-line); }
+  .step-row.rev { direction: rtl; }
+  .step-row.rev > * { direction: ltr; }
+  .step-num-badge { width: 40px; height: 40px; border-radius: 50%; background: var(--grad-cta); display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 15px; margin-bottom: 18px; }
+  .step-title { font-family: 'Sora', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+  .step-desc { font-size: 14.5px; color: var(--text-soft); line-height: 1.6; }
+  .step-visual { display: flex; justify-content: center; }
+  .step-visual-card { background: var(--bg-card); border: 1px solid var(--card-line); border-radius: 20px; padding: 24px; width: 100%; max-width: 360px; }
+
+  /* Step visuals */
+  .sv-cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .sv-cat-item { background: var(--bg-panel); border: 1.5px solid var(--card-line); border-radius: 12px; padding: 14px; text-align: center; font-size: 12.5px; font-weight: 600; }
+  .sv-cat-item.sel { border-color: var(--violet); background: rgba(139,92,246,0.12); color: var(--violet); }
+  .sv-cat-item span { display: block; font-size: 20px; margin-bottom: 6px; }
+
+  .sv-loc-map { background: var(--bg-panel); border-radius: 14px; padding: 20px; text-align: center; }
+  .sv-loc-pin { font-size: 32px; margin-bottom: 10px; }
+  .sv-loc-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 12px; }
+  .sv-loc-tag { background: rgba(236,72,153,0.12); color: var(--pink); font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 99px; }
+
+  .sv-form-row { background: var(--bg-panel); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; font-size: 12.5px; color: var(--text-mute); }
+  .sv-form-row strong { color: var(--text); display: block; font-size: 13px; margin-bottom: 2px; }
+  .sv-verify-badge { display: flex; align-items: center; gap: 8px; background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.3); border-radius: 10px; padding: 10px 14px; margin-top: 14px; font-size: 12.5px; color: var(--green); font-weight: 600; }
+
+  .sv-lead-item { display: flex; align-items: center; gap: 12px; background: var(--bg-panel); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .sv-lead-av { width: 36px; height: 36px; border-radius: 50%; background: var(--bg-card); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .sv-lead-name { font-size: 13px; font-weight: 700; }
+  .sv-lead-meta { font-size: 11px; color: var(--text-mute); }
+  .sv-lead-price { margin-left: auto; font-family: 'Space Mono', monospace; font-size: 12px; color: var(--peach); font-weight: 700; }
+
+  /* ═══════════════════ FINAL CTA ═══════════════════ */
+  .final-cta-zone { background: var(--grad-bg); padding: 90px 48px; text-align: center; position: relative; overflow: hidden; }
+  .final-cta-zone .hero-glow { top: auto; bottom: -300px; left: 50%; right: auto; transform: translateX(-50%); }
+  .final-cta-zone h2 { font-family: 'Sora', sans-serif; font-size: clamp(28px, 4vw, 40px); font-weight: 800; margin-bottom: 16px; position: relative; z-index: 2; }
+  .final-cta-zone p { font-size: 15px; color: var(--text-soft); margin-bottom: 28px; position: relative; z-index: 2; }
+
+  .site-footer { background: var(--bg-black); border-top: 1px solid var(--card-line); padding: 40px 48px; max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .footer-links { display: flex; gap: 28px; font-size: 13px; color: var(--text-mute); }
+
+  /* ═══════════════════ SIGNUP WIZARD SHELL ═══════════════════ */
+  .wiz-shell { min-height: 100vh; background: var(--bg-black); }
+  .wiz-topbar { display: flex; align-items: center; justify-content: space-between; padding: 20px 48px; border-bottom: 1px solid var(--card-line); background: var(--bg-panel); }
+  .wiz-steps-track { display: flex; align-items: center; gap: 8px; }
+  .wiz-step-dot { width: 30px; height: 30px; border-radius: 50%; background: var(--bg-card); border: 1.5px solid var(--card-line); display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; color: var(--text-mute); }
+  .wiz-step-dot.done { background: var(--grad-cta); border-color: transparent; color: white; }
+  .wiz-step-dot.now { border-color: var(--violet); color: var(--violet); }
+  .wiz-step-line { width: 32px; height: 1.5px; background: var(--card-line); }
+  .wiz-step-line.done { background: var(--violet); }
+  .wiz-skip { font-size: 13px; color: var(--text-mute); }
+  .wiz-skip:hover { color: var(--text); }
+
+  .wiz-body { max-width: 760px; margin: 0 auto; padding: 64px 40px 100px; }
+  .wiz-eyebrow { font-size: 12.5px; font-weight: 700; color: var(--pink); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; }
+  .wiz-h1 { font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 700; margin-bottom: 12px; }
+  .wiz-sub { font-size: 14.5px; color: var(--text-mute); margin-bottom: 40px; }
+
+  /* Step 1: categories */
+  .cat-search-row { display: flex; gap: 10px; margin-bottom: 28px; }
+  .cat-search-input { flex: 1; background: var(--bg-card); border: 1.5px solid var(--card-line); border-radius: 12px; padding: 14px 18px; font-family: inherit; font-size: 14.5px; color: var(--text); outline: none; }
+  .cat-search-input:focus { border-color: var(--violet); }
+  .cat-grid-wiz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .cat-card-wiz {
+    background: var(--bg-card); border: 1.5px solid var(--card-line); border-radius: 16px;
+    padding: 20px 16px; text-align: center; cursor: pointer; transition: all 0.18s; position: relative;
+  }
+  .cat-card-wiz:hover { border-color: rgba(139,92,246,0.4); }
+  .cat-card-wiz.sel { border-color: var(--violet); background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(236,72,153,0.08)); }
+  .cat-card-wiz-emoji { font-size: 26px; margin-bottom: 10px; }
+  .cat-card-wiz-name { font-size: 13px; font-weight: 600; }
+  .cat-card-wiz-check { position: absolute; top: 10px; right: 10px; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--card-line); display: flex; align-items: center; justify-content: center; font-size: 10px; color: transparent; }
+  .cat-card-wiz.sel .cat-card-wiz-check { background: var(--grad-cta); border-color: transparent; color: white; }
+  .cat-selected-count { margin-top: 24px; font-size: 13px; color: var(--text-mute); }
+  .cat-selected-count strong { color: var(--pink); }
+
+  /* Step 2: location */
+  .loc-search-input { width: 100%; background: var(--bg-card); border: 1.5px solid var(--card-line); border-radius: 12px; padding: 14px 18px; font-family: inherit; font-size: 14.5px; color: var(--text); outline: none; margin-bottom: 20px; }
+  .loc-search-input:focus { border-color: var(--violet); }
+  .loc-selected-list { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  .loc-tag { background: var(--bg-card); border: 1px solid rgba(139,92,246,0.3); color: var(--text); padding: 9px 16px; border-radius: 99px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .loc-tag-remove { color: var(--text-mute); font-size: 14px; }
+  .loc-suggestions-label { font-size: 11.5px; color: var(--text-mute); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+  .loc-suggestion-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .loc-suggestion-chip { background: var(--bg-card); border: 1px solid var(--card-line); color: var(--text-soft); padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 600; }
+  .loc-suggestion-chip:hover { border-color: var(--violet); color: var(--text); }
+  .loc-radius-card { background: var(--bg-card); border: 1px solid var(--card-line); border-radius: 16px; padding: 20px; margin-top: 28px; }
+  .loc-radius-label { font-size: 13px; font-weight: 600; margin-bottom: 14px; display: flex; justify-content: space-between; }
+  .loc-radius-val { color: var(--pink); font-family: 'Space Mono', monospace; }
+  input[type=range].loc-slider { width: 100%; -webkit-appearance: none; height: 6px; border-radius: 99px; background: var(--grad-cta); outline: none; }
+  input[type=range].loc-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; background: white; border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+
+  /* Step 3: account + verify */
+  .acct-field-group { margin-bottom: 18px; }
+  .acct-label { font-size: 13px; font-weight: 600; margin-bottom: 7px; display: block; color: var(--text-soft); }
+  .acct-input { width: 100%; padding: 13px 16px; border: 1.5px solid var(--card-line); border-radius: 12px; font-size: 14.5px; font-family: inherit; background: var(--bg-card); color: var(--text); outline: none; }
+  .acct-input:focus { border-color: var(--violet); }
+  .acct-row-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .acct-upload-box { border: 1.5px dashed var(--card-line); border-radius: 14px; padding: 24px; text-align: center; margin-top: 8px; cursor: pointer; transition: border-color 0.15s; }
+  .acct-upload-box:hover { border-color: var(--violet); }
+  .acct-upload-icon { font-size: 26px; margin-bottom: 8px; }
+  .acct-upload-label { font-size: 13px; font-weight: 600; }
+  .acct-upload-sub { font-size: 11.5px; color: var(--text-mute); margin-top: 4px; }
+  .acct-otp-row { display: flex; gap: 10px; margin: 16px 0; }
+  .acct-otp-box { width: 46px; height: 54px; text-align: center; font-size: 19px; font-weight: 700; border: 1.5px solid var(--card-line); border-radius: 12px; background: var(--bg-card); font-family: 'Space Mono', monospace; outline: none; color: var(--text); }
+  .acct-otp-box:focus { border-color: var(--violet); }
+
+  /* Step 4: live leads dashboard */
+  .leads-topbar-wiz { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 14px; }
+  .leads-coin-pill { background: var(--bg-card); border: 1px solid var(--card-line); border-radius: 99px; padding: 9px 18px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+  .leads-coin-icon { font-size: 15px; }
+  .leads-filter-row { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+  .leads-filter-pill { background: var(--bg-card); border: 1px solid var(--card-line); color: var(--text-soft); padding: 7px 15px; border-radius: 99px; font-size: 12.5px; font-weight: 600; }
+  .leads-filter-pill.active { background: var(--grad-cta); border-color: transparent; color: white; }
+
+  .lead-card { background: var(--bg-card); border: 1px solid var(--card-line); border-radius: 18px; padding: 20px; margin-bottom: 12px; display: flex; align-items: center; gap: 16px; }
+  .lead-card-av { width: 48px; height: 48px; border-radius: 12px; background: var(--bg-panel); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .lead-card-info { flex: 1; }
+  .lead-card-title { font-size: 14.5px; font-weight: 700; margin-bottom: 4px; }
+  .lead-card-meta { font-size: 12px; color: var(--text-mute); display: flex; gap: 12px; flex-wrap: wrap; }
+  .lead-verified-tag { background: rgba(74,222,128,0.12); color: var(--green); font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+  .lead-card-price { text-align: right; flex-shrink: 0; }
+  .lead-price-coins { font-family: 'Space Mono', monospace; font-size: 16px; font-weight: 700; color: var(--peach); }
+  .lead-buy-btn { background: var(--grad-cta); color: white; padding: 8px 16px; border-radius: 99px; font-size: 12px; font-weight: 700; margin-top: 8px; display: inline-block; border: none; cursor: pointer; font-family: inherit; transition: opacity 0.2s; }
+  .lead-buy-btn:hover { opacity: 0.9; }
+  .lead-buy-btn.unlocked { background: var(--green); color: var(--bg-black); cursor: default; }
+
+  .lead-card-wrap { margin-bottom: 12px; }
+  .lead-card-wrap .lead-card { margin-bottom: 0; border-radius: 18px 18px 0 0; border-bottom: none; }
+  .lead-contact-row { display: flex; align-items: center; gap: 18px; background: var(--bg-panel); border: 1px solid var(--card-line); border-top: none; border-radius: 0 0 18px 18px; padding: 12px 20px; flex-wrap: wrap; transition: background 0.3s; }
+  .lead-contact-row.unlocked { background: rgba(74,222,128,0.06); border-color: rgba(74,222,128,0.25); }
+  .lead-contact-item { display: flex; align-items: center; gap: 7px; font-size: 12.5px; }
+  .lead-contact-icon { font-size: 13px; }
+  .lead-contact-val { font-family: 'Space Mono', monospace; color: var(--text-soft); }
+  .lead-contact-val.blurred { filter: blur(3.5px); user-select: none; color: var(--text-mute); }
+  .lead-lock-note { margin-left: auto; font-size: 11.5px; color: var(--text-mute); font-weight: 600; }
+  .lead-lock-note.unlocked-note { color: var(--green); }
+
+  .wiz-footer-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 44px; }
+
+  /* ═══════════════════ EXPANDED EXPERT ONBOARDING (Step 3 sub-wizard) ═══════════════════ */
+  .sub-progress-row { display: flex; justify-content: center; padding: 18px 0 0; background: var(--bg-panel); }
+  .sub-progress-track { display: flex; gap: 8px; max-width: 760px; width: 100%; padding: 0 40px 18px; }
+  .sub-pdot { flex: 1; height: 4px; border-radius: 99px; background: var(--card-line); transition: background 0.2s; }
+  .sub-pdot.active, .sub-pdot.done { background: var(--grad-cta); }
+
+  .sub-step { display: none; }
+  .sub-step.active { display: block; }
+
+  .acct-textarea { resize: vertical; min-height: 80px; font-family: inherit; line-height: 1.5; }
+
+  .session-format-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .format-pill { background: var(--bg-card); border: 1.5px solid var(--card-line); color: var(--text-soft); padding: 11px 18px; border-radius: 99px; font-size: 13px; font-weight: 600; transition: all 0.18s; }
+  .format-pill:hover { border-color: var(--violet); }
+  .format-pill.sel { background: var(--grad-cta); border-color: transparent; color: white; }
+
+  .review-note-box { display: flex; align-items: center; gap: 12px; background: rgba(255,163,123,0.1); border: 1px solid rgba(255,163,123,0.3); border-radius: 14px; padding: 14px 18px; margin-top: 24px; font-size: 13px; color: var(--peach); }
+  .btn-outline { border: 1.5px solid var(--card-line); color: var(--text); padding: 12px 24px; border-radius: 99px; font-size: 13.5px; font-weight: 600; transition: all 0.18s; }
+  .btn-outline:hover { border-color: var(--violet); background: rgba(139,92,246,0.08); }
+
+  @media (max-width: 980px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .step-row, .step-row.rev { grid-template-columns: 1fr; direction: ltr; }
+    .nav-links { display: none; }
+    .cat-grid-wiz { grid-template-columns: repeat(2, 1fr); }
+    .acct-row-split { grid-template-columns: 1fr; }
+    .stat-strip { flex-wrap: wrap; gap: 24px; }
+  }
+
+  /* ═══════════════════ CONFIRMED VENDOR WIZARD: extra styles ═══════════════════ */
+  .hours-row-wiz { display: flex; align-items: center; gap: 12px; background: var(--bg-card); border: 1px solid var(--card-line); border-radius: 12px; padding: 10px 14px; }
+  .hours-day-wiz { width: 80px; font-size: 13px; font-weight: 700; }
+  .hours-toggle-wiz { width: 36px; height: 20px; border-radius: 99px; position: relative; flex-shrink: 0; cursor: pointer; }
+  .hours-toggle-wiz.on { background: var(--grad-cta); }
+  .hours-toggle-wiz.off { background: var(--card-line); }
+  .hours-toggle-wiz::after { content: ''; width: 14px; height: 14px; background: white; border-radius: 50%; position: absolute; top: 3px; }
+  .hours-toggle-wiz.on::after { right: 3px; }
+  .hours-toggle-wiz.off::after { left: 3px; }
+  .hours-time-wiz { font-size: 12.5px; color: var(--text-mute); margin-left: auto; }
+
+  .review-card-wiz { background: var(--bg-card); border: 1px solid var(--card-line); border-radius: 16px; padding: 22px; margin-bottom: 18px; }
+  .review-row-wiz { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--card-line); font-size: 13.5px; }
+  .review-row-wiz:last-child { border: none; }
+  .review-row-wiz span:first-child { color: var(--text-mute); }
+  .review-row-wiz span:last-child { font-weight: 600; text-align: right; max-width: 60%; }
+
+  .privacy-card-wiz { background: var(--bg-card); border: 1px solid rgba(139,92,246,0.3); border-radius: 16px; padding: 20px; }
+  .privacy-row-wiz { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-top: 1px solid var(--card-line); font-size: 13.5px; }
+  .privacy-row-wiz:first-of-type { border-top: none; }
+  .privacy-toggle-wiz { width: 40px; height: 22px; border-radius: 99px; position: relative; flex-shrink: 0; cursor: pointer; }
+  .privacy-toggle-wiz.on { background: var(--grad-cta); }
+  .privacy-toggle-wiz.off { background: var(--card-line); }
+  .privacy-toggle-wiz::after { content: ''; width: 16px; height: 16px; background: white; border-radius: 50%; position: absolute; top: 3px; }
+  .privacy-toggle-wiz.on::after { right: 3px; }
+
+  .pending-ring { width: 80px; height: 80px; border-radius: 50%; background: var(--bg-card); border: 2px solid rgba(255,163,123,0.4); display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 20px; animation: pendingPulse 2s ease-in-out infinite; }
+  @keyframes pendingPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,163,123,0.3); } 50% { box-shadow: 0 0 0 14px rgba(255,163,123,0); } }
+  .pending-tag { color: var(--peach); font-weight: 700; }
+
+  .live-success-ring { width: 80px; height: 80px; border-radius: 50%; background: var(--grad-success); display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 20px; }
+  .privacy-toggle-wiz.off::after { left: 3px; }
+</style>
+</head>
+<body>
+
+<div class="proto-bar">
+  <span><strong>Maya for Experts</strong> — Professional Onboarding Prototype (Selyst-style flow)</span>
+  <div class="proto-nav">
+    <button class="active" data-go="landing">Landing</button>
+    <button data-go="step1">1·Join</button>
+    <button data-go="step2">2·Profession</button>
+    <button data-go="step3">3·Experience</button>
+    <button data-go="step4">4·Service Details</button>
+    <button data-go="step5">5·Verify Docs</button>
+    <button data-go="step6">6·Review</button>
+    <button data-go="step7">7·Pending</button>
+    <button data-go="step7b">7b·Approved</button>
+    <button data-go="step7c">7c·Leads</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ LANDING ═══════════════════════════ -->
+<div class="view active" id="view-landing">
+
+  <div class="expert-hero">
+    <div class="hero-glow"></div>
+    <nav class="top-nav">
+      <div class="logo-mark">
+        <div class="logo-glyph">✦</div>
+        <span class="logo-word">Maya</span>
+        <span class="logo-sub">FOR EXPERTS</span>
+      </div>
+      <div class="nav-links">
+        <a href="#why">Why Maya</a>
+        <a href="#how">How it works</a>
+        <a href="#">Help Centre</a>
+      </div>
+      <div class="nav-actions">
+        <a class="link-btn" href="#">Log in</a>
+        <a class="btn-cta" data-go="step1">Start Signup</a>
+      </div>
+    </nav>
+
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">● For Dietitians, Coaches & Therapists</div>
+        <h1 class="hero-h1">Grow your practice with <span class="accent">Maya</span></h1>
+        <p class="hero-sub">What service do you offer? Start by selecting your specialisation — Maya connects you with users who already shared their goals, so every session starts ahead.</p>
+
+        <div class="stat-strip">
+          <div><div class="stat-num">0%</div><div class="stat-lbl">commission taken</div></div>
+          <div><div class="stat-num">2 min</div><div class="stat-lbl">to get verified</div></div>
+          <div><div class="stat-num">100%</div><div class="stat-lbl">leads pre-qualified</div></div>
+        </div>
+      </div>
+
+      <div class="category-picker-card">
+        <div class="cpc-label">What do you specialise in?</div>
+        <div class="cpc-input-row">
+          <input class="cpc-input" type="text" placeholder="e.g. Weight loss dietitian">
+          <button class="cpc-btn" data-go="step1">Start →</button>
+        </div>
+        <div class="cpc-popular-label">Or pick from popular categories:</div>
+        <div class="cpc-chips">
+          <button class="cpc-chip" data-go="step1">🥗 Dietitian</button>
+          <button class="cpc-chip" data-go="step1">💰 Financial Advisor</button>
+          <button class="cpc-chip" data-go="step1">💼 Career Coach</button>
+          <button class="cpc-chip" data-go="step1">🧠 Therapist</button>
+          <button class="cpc-chip" data-go="step1">🏃 Fitness Trainer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY SECTION -->
+  <section class="why-section" id="why">
+    <div class="why-head">
+      <div class="why-eyebrow">Why experts choose Maya</div>
+      <h2>Transparent pricing. Total control. Growth without the guesswork.</h2>
+      <p>Every lead comes from a real Maya user with a goal already in motion — not a cold enquiry.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🆓</div>
+        <h3>Free to sign up</h3>
+        <p>Create your profile and explore live leads at no cost — no setup fee, no card required.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🎯</div>
+        <h3>Choose your leads</h3>
+        <p>See every booking request with full context — pick only the ones that fit your practice.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🪙</div>
+        <h3>Pay per lead, as you go</h3>
+        <p>Buy individual leads with coins when you want them. No monthly fees, no lock-ins.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">✅</div>
+        <h3>High-intent, verified users</h3>
+        <p>We verify phone numbers and show goal history, so you know exactly who you're talking to.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💯</div>
+        <h3>No commission, ever</h3>
+        <p>Keep 100% of what you earn from sessions. Maya only charges for the lead, never your fee.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔒</div>
+        <h3>Your data, your control</h3>
+        <p>Set your own availability, pricing, and which goal categories you want leads from.</p>
+      </div>
+    </div>
+    <div class="why-cta-row">
+      <a class="btn-cta-lg" data-go="step1">Start free — it takes 2 minutes</a>
+    </div>
+  </section>
+
+  <!-- 4 STEPS -->
+  <section class="steps-section" id="how">
+    <div class="steps-head">
+      <div class="why-eyebrow">Get started in 4 simple steps</div>
+      <h2>Set up once. Start exploring leads right away.</h2>
+      <p>The same flow, every time — no surprises along the way.</p>
+    </div>
+
+    <div class="step-row">
+      <div>
+        <div class="step-num-badge">1</div>
+        <div class="step-title">Choose your categories</div>
+        <div class="step-desc">Pick the goal categories you want leads for — health, finance, career, or family. You can add more specialisations any time.</div>
+      </div>
+      <div class="step-visual">
+        <div class="step-visual-card">
+          <div class="sv-cat-grid">
+            <div class="sv-cat-item sel"><span>🥗</span>Dietitian</div>
+            <div class="sv-cat-item"><span>💰</span>Finance</div>
+            <div class="sv-cat-item sel"><span>🧠</span>Therapy</div>
+            <div class="sv-cat-item"><span>💼</span>Career</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row rev">
+      <div>
+        <div class="step-num-badge">2</div>
+        <div class="step-title">Select service locations</div>
+        <div class="step-desc">Tell us where you practice — city, region, or fully remote. You can expand your service area later as you grow.</div>
+      </div>
+      <div class="step-visual">
+        <div class="step-visual-card">
+          <div class="sv-loc-map">
+            <div class="sv-loc-pin">📍</div>
+            <div style="font-size:13px;color:var(--text-soft)">Mumbai, Maharashtra</div>
+            <div class="sv-loc-tags">
+              <span class="sv-loc-tag">+ Pune</span>
+              <span class="sv-loc-tag">+ Remote / Online</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div>
+        <div class="step-num-badge">3</div>
+        <div class="step-title">Create account & verify</div>
+        <div class="step-desc">Share your basic professional details and verify your phone or email — this is what keeps the marketplace trustworthy for both sides.</div>
+      </div>
+      <div class="step-visual">
+        <div class="step-visual-card">
+          <div class="sv-form-row"><strong>Dr. Anjali Rao</strong>Registered Dietitian, 8 yrs experience</div>
+          <div class="sv-form-row"><strong>+91 98765 43210</strong>Primary contact number</div>
+          <div class="sv-verify-badge">✓ Phone number verified</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row rev">
+      <div>
+        <div class="step-num-badge">4</div>
+        <div class="step-title">Check live leads</div>
+        <div class="step-desc">See matched users instantly, with their goal context already attached. Buy the ones you like using coins — no commitment beyond that.</div>
+      </div>
+      <div class="step-visual">
+        <div class="step-visual-card">
+          <div class="sv-lead-item">
+            <div class="sv-lead-av">🏃</div>
+            <div><div class="sv-lead-name">Tanya S.</div><div class="sv-lead-meta">Lose 5kg · Mumbai</div></div>
+            <div class="sv-lead-price">12 coins</div>
+          </div>
+          <div class="sv-lead-item">
+            <div class="sv-lead-av">😟</div>
+            <div><div class="sv-lead-name">Rohan V.</div><div class="sv-lead-meta">Anxiety support · Remote</div></div>
+            <div class="sv-lead-price">15 coins</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta-zone">
+    <div class="hero-glow"></div>
+    <h2>Ready to get started?</h2>
+    <p>Free to sign up. Pay per lead only when you want.</p>
+    <a class="btn-cta-lg" data-go="step1">Create free account</a>
+  </section>
+
+  <footer class="site-footer">
+    <div class="logo-mark"><div class="logo-glyph">✦</div><span class="logo-word" style="font-size:17px">Maya for Experts</span></div>
+    <div class="footer-links"><a href="#">About</a><a href="#">Privacy Policy</a><a href="#">Help Centre</a><a href="#">Terms of Service</a></div>
+    <div style="font-size:12.5px;color:var(--text-mute)">© 2025 Maya AI Companion</div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════ STEP 1: JOIN AS EXPERT ═══════════════════════════ -->
+<div class="view" id="view-step1">
+  <div class="wiz-shell">
+    <div class="wiz-topbar">
+      <div class="logo-mark"><div class="logo-glyph">✦</div><span class="logo-word" style="font-size:17px">Maya</span></div>
+      <div class="wiz-steps-track">
+        <div class="wiz-step-dot now">1</div><div class="wiz-step-line"></div>
+        <div class="wiz-step-dot">2</div><div class="wiz-step-line"></div>
+        <div class="wiz-step-dot">3</div><div class="wiz-step-line"></div>
+        <div class="wiz-step-dot">4</div><div class="wiz-step-line"></div>
+        <div class="wiz-step-dot">5</div><div class="wiz-step-line"></div>
+        <div class="wiz-step-dot">6</div>
+      </div>
+      <a class="wiz-skip" data-go="landing">Exit setup</a>
+    </div>
+    <div class="wiz-body">
+      <div style="text-align:center;padding:30px 0">
+        <div style="font-size:48px;margin-bottom:22px">🤝</div>
+        <h1 class="wiz-h1">Join Maya as an Expert</h1>
+        <p class="wiz-sub">Set up your profile in 6 quick steps and start receiving leads from real Maya users.</p>
+        <div style="display:flex;justify-content:center;gap:36px;margin:28px 0 8px">
+          <div><div style="font-family:'Space Mono',monospace;font-size:22px;font-weight:700">0%</div><div style="font-size:11.5px;color:var(--text-mute)">commission</div></div>
+          <div><div style="font-family:'Space Mono',monospace;font-size:22px;font-weight:700">5 min</div><div style="font-size:11.5px;color:var(--text-mute)">to set up</div></div>
+          <div><div style="font-family:'Space Mono',monospace;font-size:22px;font-weight:700">24 hrs</div><div style="font-size:11.5px;color:var(--text-mute)">to get approved</div></div>
+        </div>
+      </div>
+      <div class="wiz-footer-nav" style="justify-content:center">
+        <a class="btn-cta-lg" data-go="step2">Get started →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ STEP 2: SELECT PROFESSION ═══════════════════════════ -->
+<div class="view" id="view-step2">
+  <div class="wiz-shell">
+    <div class="wiz-topbar">
+      <div class="logo-mark"><div class="logo-glyph">✦</div><span class="logo-word" style="font-size:17px">Maya</span></div>
+      <div class="wiz-steps-track">
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot now">2</div><div class="wiz-step-line"></div>
+        <div class="wiz-step-dot">3</div><div class="wiz-step-line"></div>
+        <div class="wiz-step-dot">4</div><div class="wiz-step-line"></div>
+        <div class="wiz-step-dot">5</div><div class="wiz-step-line"></div>
+        <div class="wiz-step-dot">6</div>
+      </div>
+      <a class="wiz-skip" data-go="landing">Exit setup</a>
+    </div>
+    <div class="wiz-body">
+      <div class="wiz-eyebrow">Step 1 of 6</div>
+      <h1 class="wiz-h1">Select your profession</h1>
+      <p class="wiz-sub">Choose the category that best describes what you do.</p>
+      <div class="cat-grid-wiz" id="prof-grid">
+        <div class="cat-card-wiz sel" data-p="dietitian"><div class="cat-card-wiz-check">✓</div><div class="cat-card-wiz-emoji">🥗</div><div class="cat-card-wiz-name">Dietitian</div></div>
+        <div class="cat-card-wiz" data-p="finance"><div class="cat-card-wiz-check">✓</div><div class="cat-card-wiz-emoji">💰</div><div class="cat-card-wiz-name">Financial Advisor</div></div>
+        <div class="cat-card-wiz" data-p="career"><div class="cat-card-wiz-check">✓</div><div class="cat-card-wiz-emoji">💼</div><div class="cat-card-wiz-name">Career Coach</div></div>
+        <div class="cat-card-wiz" data-p="therapy"><div class="cat-card-wiz-check">✓</div><div class="cat-card-wiz-emoji">🧠</div><div class="cat-card-wiz-name">Therapist</div></div>
+        <div class="cat-card-wiz" data-p="fitness"><div class="cat-card-wiz-check">✓</div><div class="cat-card-wiz-emoji">🏃</div><div class="cat-card-wiz-name">Fitness Trainer</div></div>
+        <div class="cat-card-wiz" data-p="family"><div class="cat-card-wiz-check">✓</div><div class="cat-card-wiz-emoji">👨‍👩‍👧</div><div class="cat-card-wiz-name">Family Counsellor</div></div>
+      </div>
+      <div class="wiz-footer-nav">
+        <a class="btn-outline" data-go="step1">← Back</a>
+        <a class="btn-cta-lg" data-go="step3">Continue →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ STEP 3: ADD EXPERIENCE ═══════════════════════════ -->
+<div class="view" id="view-step3">
+  <div class="wiz-shell">
+    <div class="wiz-topbar">
+      <div class="logo-mark"><div class="logo-glyph">✦</div><span class="logo-word" style="font-size:17px">Maya</span></div>
+      <div class="wiz-steps-track">
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot now">3</div><div class="wiz-step-line"></div>
+        <div class="wiz-step-dot">4</div><div class="wiz-step-line"></div>
+        <div class="wiz-step-dot">5</div><div class="wiz-step-line"></div>
+        <div class="wiz-step-dot">6</div>
+      </div>
+      <a class="wiz-skip" data-go="landing">Exit setup</a>
+    </div>
+    <div class="wiz-body">
+      <div class="wiz-eyebrow">Step 2 of 6</div>
+      <h1 class="wiz-h1">Add your experience</h1>
+      <p class="wiz-sub">This builds trust with users before they book you.</p>
+      <div class="acct-row-split">
+        <div class="acct-field-group">
+          <label class="acct-label">Full name</label>
+          <input class="acct-input" type="text" placeholder="Dr. Anjali Rao">
+        </div>
+        <div class="acct-field-group">
+          <label class="acct-label">Years of experience</label>
+          <input class="acct-input" type="text" placeholder="8 years">
+        </div>
+      </div>
+      <div class="acct-field-group">
+        <label class="acct-label">Professional title</label>
+        <input class="acct-input" type="text" placeholder="Registered Dietitian, RD">
+      </div>
+      <div class="acct-field-group">
+        <label class="acct-label">Tell users about your background</label>
+        <textarea class="acct-input acct-textarea" placeholder="e.g. 8 years helping clients with sustainable weight loss and diabetic meal planning..."></textarea>
+      </div>
+      <div class="wiz-footer-nav">
+        <a class="btn-outline" data-go="step2">← Back</a>
+        <a class="btn-cta-lg" data-go="step4">Continue →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ STEP 4: ADD SERVICE DETAILS (price + open hours) ═══════════════════════════ -->
+<div class="view" id="view-step4">
+  <div class="wiz-shell">
+    <div class="wiz-topbar">
+      <div class="logo-mark"><div class="logo-glyph">✦</div><span class="logo-word" style="font-size:17px">Maya</span></div>
+      <div class="wiz-steps-track">
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot now">4</div><div class="wiz-step-line"></div>
+        <div class="wiz-step-dot">5</div><div class="wiz-step-line"></div>
+        <div class="wiz-step-dot">6</div>
+      </div>
+      <a class="wiz-skip" data-go="landing">Exit setup</a>
+    </div>
+    <div class="wiz-body">
+      <div class="wiz-eyebrow">Step 3 of 6</div>
+      <h1 class="wiz-h1">Add your service details</h1>
+      <p class="wiz-sub">Set your pricing and availability so users know what to expect.</p>
+
+      <div class="acct-field-group">
+        <label class="acct-label">Session format</label>
+        <div class="session-format-row">
+          <button class="format-pill sel" data-fmt="online">💻 Online</button>
+          <button class="format-pill" data-fmt="inperson">🤝 In-person</button>
+          <button class="format-pill" data-fmt="both">✨ Both</button>
+        </div>
+      </div>
+
+      <div class="acct-field-group">
+        <label class="acct-label">Select price</label>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="background:var(--bg-panel);border:1.5px solid var(--card-line);border-radius:12px;padding:13px 16px;font-family:'Space Mono',monospace;font-weight:700;color:var(--peach)">₹</span>
+          <input class="acct-input" type="text" placeholder="899" style="flex:1">
+        </div>
+        <div class="session-format-row" style="margin-top:10px">
+          <button class="format-pill sel">30 min</button>
+          <button class="format-pill">45 min</button>
+          <button class="format-pill">60 min</button>
+        </div>
+      </div>
+
+      <div class="acct-field-group">
+        <label class="acct-label">Open hours</label>
+        <div style="display:flex;flex-direction:column;gap:8px" id="hours-grid">
+          <div class="hours-row-wiz"><span class="hours-day-wiz">Mon</span><div class="hours-toggle-wiz on" onclick="toggleHourWiz(this)"></div><span class="hours-time-wiz">10 AM – 6 PM</span></div>
+          <div class="hours-row-wiz"><span class="hours-day-wiz">Tue</span><div class="hours-toggle-wiz on" onclick="toggleHourWiz(this)"></div><span class="hours-time-wiz">10 AM – 6 PM</span></div>
+          <div class="hours-row-wiz"><span class="hours-day-wiz">Wed</span><div class="hours-toggle-wiz on" onclick="toggleHourWiz(this)"></div><span class="hours-time-wiz">10 AM – 6 PM</span></div>
+          <div class="hours-row-wiz"><span class="hours-day-wiz">Thu</span><div class="hours-toggle-wiz on" onclick="toggleHourWiz(this)"></div><span class="hours-time-wiz">10 AM – 6 PM</span></div>
+          <div class="hours-row-wiz"><span class="hours-day-wiz">Fri</span><div class="hours-toggle-wiz on" onclick="toggleHourWiz(this)"></div><span class="hours-time-wiz">10 AM – 6 PM</span></div>
+          <div class="hours-row-wiz"><span class="hours-day-wiz">Sat</span><div class="hours-toggle-wiz off" onclick="toggleHourWiz(this)"></div><span class="hours-time-wiz">Closed</span></div>
+          <div class="hours-row-wiz"><span class="hours-day-wiz">Sun</span><div class="hours-toggle-wiz off" onclick="toggleHourWiz(this)"></div><span class="hours-time-wiz">Closed</span></div>
+        </div>
+      </div>
+
+      <div class="wiz-footer-nav">
+        <a class="btn-outline" data-go="step3">← Back</a>
+        <a class="btn-cta-lg" data-go="step5">Continue →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ STEP 5: UPLOAD VERIFICATION DOCUMENTS ═══════════════════════════ -->
+<div class="view" id="view-step5">
+  <div class="wiz-shell">
+    <div class="wiz-topbar">
+      <div class="logo-mark"><div class="logo-glyph">✦</div><span class="logo-word" style="font-size:17px">Maya</span></div>
+      <div class="wiz-steps-track">
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot now">5</div><div class="wiz-step-line"></div>
+        <div class="wiz-step-dot">6</div>
+      </div>
+      <a class="wiz-skip" data-go="landing">Exit setup</a>
+    </div>
+    <div class="wiz-body">
+      <div class="wiz-eyebrow">Step 4 of 6</div>
+      <h1 class="wiz-h1">Upload verification documents</h1>
+      <p class="wiz-sub">This keeps the marketplace trustworthy for everyone.</p>
+
+      <div style="display:flex;align-items:center;gap:10px;background:var(--bg-card);border:1px solid rgba(74,222,128,0.3);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:13px">
+        <span style="color:var(--green)">✓</span>
+        <span style="flex:1">RD_Certificate_AnjaliRao.pdf</span>
+        <span style="color:var(--text-mute);font-size:11.5px">2.1 MB</span>
+      </div>
+
+      <div class="acct-upload-box">
+        <div class="acct-upload-icon">🪪</div>
+        <div class="acct-upload-label">Government ID (Aadhaar / PAN)</div>
+        <div class="acct-upload-sub">PDF, JPG or PNG — max 5MB</div>
+      </div>
+
+      <div class="acct-upload-box" style="margin-top:14px">
+        <div class="acct-upload-icon">📄</div>
+        <div class="acct-upload-label">Professional licence or certification</div>
+        <div class="acct-upload-sub">PDF, JPG or PNG — max 5MB</div>
+      </div>
+
+      <div class="wiz-footer-nav">
+        <a class="btn-outline" data-go="step4">← Back</a>
+        <a class="btn-cta-lg" data-go="step6">Continue →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ STEP 6: PROFILE REVIEW + PRIVACY MODE ═══════════════════════════ -->
+<div class="view" id="view-step6">
+  <div class="wiz-shell">
+    <div class="wiz-topbar">
+      <div class="logo-mark"><div class="logo-glyph">✦</div><span class="logo-word" style="font-size:17px">Maya</span></div>
+      <div class="wiz-steps-track">
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot now">6</div>
+      </div>
+      <a class="wiz-skip" data-go="landing">Exit setup</a>
+    </div>
+    <div class="wiz-body">
+      <div class="wiz-eyebrow">Step 5 of 6</div>
+      <h1 class="wiz-h1">Review your profile</h1>
+      <p class="wiz-sub">Double-check everything before you go live.</p>
+
+      <div class="review-card-wiz">
+        <div class="review-row-wiz"><span>Name</span><span>Dr. Anjali Rao</span></div>
+        <div class="review-row-wiz"><span>Profession</span><span>Dietitian</span></div>
+        <div class="review-row-wiz"><span>Experience</span><span>8 years</span></div>
+        <div class="review-row-wiz"><span>Session format</span><span>Online</span></div>
+        <div class="review-row-wiz"><span>Price</span><span>₹899 / 30 min</span></div>
+        <div class="review-row-wiz"><span>Open hours</span><span>Mon–Fri, 10 AM–6 PM</span></div>
+        <div class="review-row-wiz"><span>Documents</span><span style="color:var(--green)">2 uploaded ✓</span></div>
+      </div>
+
+      <div class="privacy-card-wiz">
+        <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;margin-bottom:4px">🔒 Privacy mode</div>
+        <div style="font-size:12.5px;color:var(--text-mute);margin-bottom:16px">Choose what users can see on your public profile before booking.</div>
+        <div class="privacy-row-wiz"><span>Show full name to users</span><div class="privacy-toggle-wiz on" onclick="togglePrivacyWiz(this)"></div></div>
+        <div class="privacy-row-wiz"><span>Show years of experience</span><div class="privacy-toggle-wiz on" onclick="togglePrivacyWiz(this)"></div></div>
+        <div class="privacy-row-wiz"><span>Show exact pricing upfront</span><div class="privacy-toggle-wiz on" onclick="togglePrivacyWiz(this)"></div></div>
+        <div class="privacy-row-wiz"><span>Hide profile from public search <span style="color:var(--text-mute);font-weight:400">(only matched leads see you)</span></span><div class="privacy-toggle-wiz off" onclick="togglePrivacyWiz(this)"></div></div>
+      </div>
+
+      <div class="wiz-footer-nav">
+        <a class="btn-outline" data-go="step5">← Back</a>
+        <a class="btn-cta-lg" data-go="step7">Submit for review →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ STEP 7: GO LIVE / LIVE LEADS ═══════════════════════════ -->
+<div class="view" id="view-step7">
+  <div class="wiz-shell">
+    <div class="wiz-topbar">
+      <div class="logo-mark"><div class="logo-glyph">✦</div><span class="logo-word" style="font-size:17px">Maya</span></div>
+      <div class="wiz-steps-track">
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div>
+      </div>
+      <a class="wiz-skip" data-go="landing">Exit to homepage</a>
+    </div>
+    <div class="wiz-body" style="max-width:680px">
+      <div style="text-align:center;margin-bottom:8px">
+        <div class="pending-ring">🕐</div>
+        <div class="wiz-eyebrow" style="justify-content:center;display:flex">Submitted for review</div>
+        <h1 class="wiz-h1">Thanks, Dr. Anjali — we're reviewing your profile</h1>
+        <p class="wiz-sub">This usually takes less than 24 hours. We'll notify you the moment you're approved.</p>
+      </div>
+
+      <div class="review-card-wiz" style="text-align:left">
+        <div class="review-row-wiz"><span>1. Document check</span><span style="color:var(--green)">✓ Passed</span></div>
+        <div class="review-row-wiz"><span>2. Profile approval</span><span class="pending-tag">⏳ In progress</span></div>
+        <div class="review-row-wiz"><span>3. Go live & receive leads</span><span style="color:var(--text-mute)">Waiting</span></div>
+      </div>
+
+      <div class="wiz-footer-nav" style="justify-content:center;margin-top:32px">
+        <a class="btn-cta-lg" data-go="step7b">Simulate approval →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ STEP 7B: CONGRATULATIONS / GO LIVE ═══════════════════════════ -->
+<div class="view" id="view-step7b">
+  <div class="wiz-shell">
+    <div class="wiz-topbar">
+      <div class="logo-mark"><div class="logo-glyph">✦</div><span class="logo-word" style="font-size:17px">Maya</span></div>
+      <div class="wiz-steps-track">
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div>
+      </div>
+      <a class="wiz-skip" data-go="landing">Exit to homepage</a>
+    </div>
+    <div class="wiz-body" style="max-width:680px">
+      <div style="text-align:center">
+        <div class="live-success-ring">🎉</div>
+        <div class="wiz-eyebrow" style="justify-content:center;display:flex;color:var(--green)">You're approved</div>
+        <h1 class="wiz-h1">Congratulations, Dr. Anjali — you're live!</h1>
+        <p class="wiz-sub">Your profile is now visible to matched users. Leads are already waiting for you.</p>
+
+        <div class="review-card-wiz" style="text-align:left;margin-top:8px">
+          <div class="review-row-wiz"><span>1. Document check</span><span style="color:var(--green)">✓ Passed</span></div>
+          <div class="review-row-wiz"><span>2. Profile approval</span><span style="color:var(--green)">✓ Approved</span></div>
+          <div class="review-row-wiz"><span>3. Go live & receive leads</span><span style="color:var(--green)">✓ Live now</span></div>
+        </div>
+
+        <div class="wiz-footer-nav" style="justify-content:center;margin-top:32px">
+          <a class="btn-cta-lg" data-go="step7c">View my leads →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ STEP 7C: LEADS DASHBOARD ═══════════════════════════ -->
+<div class="view" id="view-step7c">
+  <div class="wiz-shell">
+    <div class="wiz-topbar">
+      <div class="logo-mark"><div class="logo-glyph">✦</div><span class="logo-word" style="font-size:17px">Maya</span></div>
+      <div class="wiz-steps-track">
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div><div class="wiz-step-line done"></div>
+        <div class="wiz-step-dot done">✓</div>
+      </div>
+      <a class="wiz-skip" data-go="landing">Exit to homepage</a>
+    </div>
+    <div class="wiz-body" style="max-width:880px">
+      <div style="margin-bottom:28px">
+        <div class="wiz-eyebrow" style="color:var(--green)">● Live</div>
+        <h1 class="wiz-h1">Welcome, Dr. Anjali — here are your matches</h1>
+        <p class="wiz-sub">These users already shared goals matching your categories. Buy a lead to unlock their full conversation history with Maya.</p>
+      </div>
+
+      <div class="leads-topbar-wiz">
+        <div class="leads-filter-row">
+          <button class="leads-filter-pill active">All matches</button>
+          <button class="leads-filter-pill">Dietitian</button>
+          <button class="leads-filter-pill">Therapy</button>
+        </div>
+        <div class="leads-coin-pill"><span class="leads-coin-icon">🪙</span> 50 coins available · <span style="color:var(--pink);cursor:pointer">Buy more</span></div>
+      </div>
+
+      <div class="lead-card-wrap" id="lead-1">
+        <div class="lead-card">
+          <div class="lead-card-av">🏃</div>
+          <div class="lead-card-info">
+            <div class="lead-card-title">Tanya S. — Lose 5kg in 3 months</div>
+            <div class="lead-card-meta">📍 Mumbai <span class="lead-verified-tag">✓ Verified</span> · Week 6 of 12 · 64% progress</div>
+          </div>
+          <div class="lead-card-price"><div class="lead-price-coins">12 🪙</div><button class="lead-buy-btn" onclick="unlockLead('lead-1', this)">Unlock lead</button></div>
+        </div>
+        <div class="lead-contact-row locked">
+          <div class="lead-contact-item"><span class="lead-contact-icon">📧</span><span class="lead-contact-val blurred">tanya.s•••@•••••.com</span></div>
+          <div class="lead-contact-item"><span class="lead-contact-icon">📱</span><span class="lead-contact-val blurred">+91 98••• •••10</span></div>
+          <span class="lead-lock-note">🔒 Pay to unlock contact details</span>
+        </div>
+      </div>
+
+      <div class="lead-card-wrap" id="lead-2">
+        <div class="lead-card">
+          <div class="lead-card-av">😟</div>
+          <div class="lead-card-info">
+            <div class="lead-card-title">Rohan V. — Managing work anxiety</div>
+            <div class="lead-card-meta">🌐 Remote <span class="lead-verified-tag">✓ Verified</span> · New goal · Flagged for review</div>
+          </div>
+          <div class="lead-card-price"><div class="lead-price-coins">15 🪙</div><button class="lead-buy-btn" onclick="unlockLead('lead-2', this)">Unlock lead</button></div>
+        </div>
+        <div class="lead-contact-row locked">
+          <div class="lead-contact-item"><span class="lead-contact-icon">📧</span><span class="lead-contact-val blurred">rohan.v•••@•••••.com</span></div>
+          <div class="lead-contact-item"><span class="lead-contact-icon">📱</span><span class="lead-contact-val blurred">+91 87••• •••42</span></div>
+          <span class="lead-lock-note">🔒 Pay to unlock contact details</span>
+        </div>
+      </div>
+
+      <div class="lead-card-wrap" id="lead-3">
+        <div class="lead-card">
+          <div class="lead-card-av">🥗</div>
+          <div class="lead-card-info">
+            <div class="lead-card-title">Priya M. — Plan a diabetic-friendly diet</div>
+            <div class="lead-card-meta">📍 Pune <span class="lead-verified-tag">✓ Verified</span> · Week 2 of 8 · 18% progress</div>
+          </div>
+          <div class="lead-card-price"><div class="lead-price-coins">12 🪙</div><button class="lead-buy-btn" onclick="unlockLead('lead-3', this)">Unlock lead</button></div>
+        </div>
+        <div class="lead-contact-row locked">
+          <div class="lead-contact-item"><span class="lead-contact-icon">📧</span><span class="lead-contact-val blurred">priya.m•••@•••••.com</span></div>
+          <div class="lead-contact-item"><span class="lead-contact-icon">📱</span><span class="lead-contact-val blurred">+91 99••• •••87</span></div>
+          <span class="lead-lock-note">🔒 Pay to unlock contact details</span>
+        </div>
+      </div>
+
+      <div class="lead-card-wrap" id="lead-4">
+        <div class="lead-card">
+          <div class="lead-card-av">📚</div>
+          <div class="lead-card-info">
+            <div class="lead-card-title">Karan S. — Exam stress, sleep routine</div>
+            <div class="lead-card-meta">🌐 Remote <span class="lead-verified-tag">✓ Verified</span> · Week 1 of 6 · New</div>
+          </div>
+          <div class="lead-card-price"><div class="lead-price-coins">15 🪙</div><button class="lead-buy-btn" onclick="unlockLead('lead-4', this)">Unlock lead</button></div>
+        </div>
+        <div class="lead-contact-row locked">
+          <div class="lead-contact-item"><span class="lead-contact-icon">📧</span><span class="lead-contact-val blurred">karan.s•••@•••••.com</span></div>
+          <div class="lead-contact-item"><span class="lead-contact-icon">📱</span><span class="lead-contact-val blurred">+91 90••• •••55</span></div>
+          <span class="lead-lock-note">🔒 Pay to unlock contact details</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+  function goTo(view) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + view).classList.add('active');
+    document.querySelectorAll('.proto-nav button').forEach(b => b.classList.remove('active'));
+    const navBtn = document.querySelector(`.proto-nav button[data-go="${view}"]`);
+    if (navBtn) navBtn.classList.add('active');
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('[data-go]').forEach(el => {
+    el.addEventListener('click', e => { e.preventDefault(); goTo(el.getAttribute('data-go')); });
+  });
+
+  // Step 2: profession single-select
+  document.querySelectorAll('#prof-grid .cat-card-wiz').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('#prof-grid .cat-card-wiz').forEach(c => c.classList.remove('sel'));
+      card.classList.add('sel');
+    });
+  });
+
+  // Step 4: session format + duration pills (single-select per group)
+  document.querySelectorAll('.session-format-row').forEach(row => {
+    row.querySelectorAll('.format-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        row.querySelectorAll('.format-pill').forEach(p => p.classList.remove('sel'));
+        pill.classList.add('sel');
+      });
+    });
+  });
+
+  // Step 4: open hours toggles
+  function toggleHourWiz(el) {
+    const isOn = el.classList.contains('on');
+    el.classList.toggle('on', !isOn);
+    el.classList.toggle('off', isOn);
+    el.nextElementSibling.textContent = isOn ? 'Closed' : '10 AM – 6 PM';
+  }
+
+  // Step 6: privacy mode toggles
+  function togglePrivacyWiz(el) {
+    const isOn = el.classList.contains('on');
+    el.classList.toggle('on', !isOn);
+    el.classList.toggle('off', isOn);
+  }
+
+  // Step 7c: unlock lead — reveals blurred email/phone after "paying" coins
+  function unlockLead(wrapId, btn) {
+    const wrap = document.getElementById(wrapId);
+    const contactRow = wrap.querySelector('.lead-contact-row');
+    contactRow.classList.add('unlocked');
+    contactRow.querySelectorAll('.lead-contact-val').forEach(val => {
+      val.classList.remove('blurred');
+      // Swap in a realistic-looking unmasked value for the demo
+      if (val.textContent.includes('@')) {
+        val.textContent = val.textContent.replace(/^([a-z]+)\.[a-z]•••@•••••\.com$/i, (m, p1) => p1 + '.sharma@gmail.com');
+      } else {
+        val.textContent = val.textContent.replace('•••', '432').replace('•••', '10');
+      }
+    });
+    const lockNote = wrap.querySelector('.lead-lock-note');
+    lockNote.textContent = '✓ Unlocked';
+    lockNote.classList.add('unlocked-note');
+    btn.textContent = 'Unlocked ✓';
+    btn.classList.add('unlocked');
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
