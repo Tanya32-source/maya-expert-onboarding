@@ -48,18 +48,6 @@
   .view { display: none; }
   .view.active { display: block; }
 
-  /* ───────── PROTO BAR ───────── */
-  .proto-bar {
-    background: var(--bg-black); padding: 9px 24px;
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 12px; border-bottom: 1px solid var(--card-line);
-    position: sticky; top: 0; z-index: 300;
-  }
-  .proto-bar strong { background: var(--grad-cta); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .proto-nav { display: flex; gap: 16px; flex-wrap: wrap; }
-  .proto-nav button { color: var(--text-mute); font-size: 12px; font-weight: 500; }
-  .proto-nav button:hover, .proto-nav button.active { color: var(--text); }
-
   /* ═══════════════════ NAV ═══════════════════ */
   .top-nav {
     display: flex; align-items: center; justify-content: space-between;
@@ -294,6 +282,111 @@
     .stat-strip { flex-wrap: wrap; gap: 24px; }
   }
 
+  /* ═══════════════════ PHONE FIXES (under 600px) ═══════════════════ */
+  @media (max-width: 600px) {
+
+    /* Top nav on landing page */
+    .top-nav { padding: 16px 18px; flex-wrap: wrap; gap: 12px; }
+    .nav-actions { gap: 10px; }
+    .nav-actions .link-btn { display: none; }
+    .logo-sub { display: none; }
+
+    /* Hero section */
+    .hero-inner { padding: 32px 18px 0; gap: 28px; }
+    .hero-h1 { font-size: 28px; line-height: 1.18; }
+    .hero-sub { font-size: 14.5px; }
+    .hero-eyebrow { font-size: 11px; padding: 5px 12px; }
+
+    /* Category picker card in hero */
+    .category-picker-card { padding: 16px; }
+    .cpc-input-row { flex-direction: column; }
+    .cpc-btn { width: 100%; }
+    .cpc-chips { gap: 6px; }
+    .cpc-chip { font-size: 12px; padding: 7px 12px; }
+
+    .stat-strip { gap: 16px 22px; }
+    .stat-num { font-size: 19px; }
+
+    /* Why section */
+    .why-section { padding: 56px 18px; }
+    .why-head h2 { font-size: 24px; }
+    .why-card { padding: 22px 18px; }
+
+    /* Steps section */
+    .steps-section { padding: 56px 18px; }
+    .steps-head h2 { font-size: 24px; }
+    .step-row { padding: 36px 0; gap: 28px; }
+    .step-title { font-size: 19px; }
+    .step-visual-card { max-width: 100%; padding: 18px; }
+    .sv-cat-grid { grid-template-columns: 1fr 1fr; }
+
+    /* Final CTA + footer */
+    .final-cta-zone { padding: 56px 18px; }
+    .final-cta-zone h2 { font-size: 22px; }
+    .site-footer { flex-direction: column; align-items: flex-start; gap: 14px; padding: 28px 18px; }
+    .footer-links { flex-wrap: wrap; gap: 14px 18px; }
+
+    /* Wizard topbar — the step dots are the biggest mobile breaker */
+    .wiz-topbar { padding: 14px 16px; flex-wrap: nowrap; gap: 8px; }
+    .wiz-topbar .logo-word { display: none; }
+    .step-track { gap: 3px; overflow-x: auto; max-width: 130px; -webkit-overflow-scrolling: touch; }
+    .step-track::-webkit-scrollbar { display: none; }
+    .step-dot { width: 22px; height: 22px; font-size: 9px; flex-shrink: 0; }
+    .step-line { width: 10px; flex-shrink: 0; }
+    .wiz-skip { font-size: 11.5px; white-space: nowrap; }
+
+    .wiz-body { padding: 32px 18px 60px; }
+    .wiz-h1 { font-size: 22px; }
+    .wiz-sub { font-size: 13px; margin-bottom: 26px; }
+    .wiz-eyebrow { font-size: 11px; }
+
+    /* Profession grid */
+    .prof-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .prof-card { padding: 16px 10px; }
+    .prof-card-emoji { font-size: 20px; }
+    .prof-card-name { font-size: 11.5px; }
+
+    /* Service details */
+    .pill-row, .session-format-row, .duration-pill-row { gap: 6px; }
+    .pill, .format-pill { font-size: 12px; padding: 8px 13px; }
+    .hours-row-wiz { flex-wrap: wrap; padding: 9px 12px; }
+    .hours-time-wiz { margin-left: 0; width: 100%; font-size: 11.5px; }
+
+    /* Upload boxes */
+    .upload-box, .acct-upload-box { padding: 18px; }
+
+    /* Review + privacy cards */
+    .review-card-wiz, .privacy-card-wiz, .review-card { padding: 16px; }
+    .review-row-wiz, .privacy-row-wiz, .review-row { font-size: 12.5px; }
+    .privacy-row-wiz span:first-of-type { max-width: 70%; }
+
+    /* OTP boxes */
+    .acct-otp-row { gap: 6px; }
+    .acct-otp-box { width: 38px; height: 46px; font-size: 16px; }
+
+    /* Join / pending / congrats screens */
+    .join-stats { gap: 18px; flex-wrap: wrap; }
+    .join-stat-num { font-size: 18px; }
+    .pending-ring, .live-success-ring { width: 64px; height: 64px; font-size: 26px; }
+
+    /* Leads dashboard — the part you specifically flagged */
+    .leads-topbar-wiz { flex-direction: column; align-items: stretch; gap: 12px; }
+    .leads-filter-row { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+    .leads-filter-pill { white-space: nowrap; flex-shrink: 0; }
+    .leads-coin-pill { justify-content: center; text-align: center; flex-wrap: wrap; }
+
+    .lead-card { flex-direction: column; align-items: stretch; gap: 12px; padding: 16px; }
+    .lead-card-info { order: 2; }
+    .lead-card-price { order: 3; text-align: left; display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .lead-buy-btn { margin-top: 0; }
+    .lead-card-av { order: 1; }
+    .lead-card-title { font-size: 13.5px; }
+    .lead-card-meta { font-size: 11px; }
+
+    .lead-contact-row { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 16px; }
+    .lead-lock-note { margin-left: 0; }
+  }
+
   /* ═══════════════════ CONFIRMED VENDOR WIZARD: extra styles ═══════════════════ */
   .hours-row-wiz { display: flex; align-items: center; gap: 12px; background: var(--bg-card); border: 1px solid var(--card-line); border-radius: 12px; padding: 10px 14px; }
   .hours-day-wiz { width: 80px; font-size: 13px; font-weight: 700; }
@@ -329,22 +422,6 @@
 </style>
 </head>
 <body>
-
-<div class="proto-bar">
-  <span><strong>Maya for Experts</strong> — Professional Onboarding Prototype (Selyst-style flow)</span>
-  <div class="proto-nav">
-    <button class="active" data-go="landing">Landing</button>
-    <button data-go="step1">1·Join</button>
-    <button data-go="step2">2·Profession</button>
-    <button data-go="step3">3·Experience</button>
-    <button data-go="step4">4·Service Details</button>
-    <button data-go="step5">5·Verify Docs</button>
-    <button data-go="step6">6·Review</button>
-    <button data-go="step7">7·Pending</button>
-    <button data-go="step7b">7b·Approved</button>
-    <button data-go="step7c">7c·Leads</button>
-  </div>
-</div>
 
 <!-- ═══════════════════════════ LANDING ═══════════════════════════ -->
 <div class="view active" id="view-landing">
@@ -986,9 +1063,6 @@
   function goTo(view) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById('view-' + view).classList.add('active');
-    document.querySelectorAll('.proto-nav button').forEach(b => b.classList.remove('active'));
-    const navBtn = document.querySelector(`.proto-nav button[data-go="${view}"]`);
-    if (navBtn) navBtn.classList.add('active');
     window.scrollTo(0,0);
   }
   document.querySelectorAll('[data-go]').forEach(el => {
